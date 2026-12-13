@@ -1,6 +1,6 @@
-# Habilidades del catálogo de Comet AI
+# Habilidades del catálogo de Cloudy AI
 
-Comet AI (la IA local del NAS) trae un catálogo de habilidades: instrucciones en texto, sin código, adaptadas de habilidades publicadas en ClawHub con licencia que permite copiarlas, modificarlas y repartirlas. Cada una se reescribió para las herramientas del NAS, se acortó y se tradujo a siete idiomas. El texto adaptado viaja tal cual, legible, en `backend/app/core/datos/habilidades/<habilidad>/` del paquete de cada versión, con su `ficha.json` (autor, licencia y origen); el panel enseña el autor y la licencia de cada una antes de instalarla.
+Cloudy AI (la IA local del NAS) trae un catálogo de habilidades: instrucciones en texto, sin código, adaptadas de habilidades publicadas en ClawHub con licencia que permite copiarlas, modificarlas y repartirlas. Cada una se reescribió para las herramientas del NAS, se acortó y se tradujo a siete idiomas. El texto adaptado viaja tal cual, legible, en `backend/app/core/datos/habilidades/<habilidad>/` del paquete de cada versión, con su `ficha.json` (autor, licencia y origen); el panel enseña el autor y la licencia de cada una antes de instalarla.
 
 | Habilidad | Nombre | Original | Autor | Licencia | Origen |
 |---|---|---|---|---|---|

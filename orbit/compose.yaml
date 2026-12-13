@@ -1,0 +1,36 @@
+services:
+  fluxer-app:
+    image: ghcr.io/fluxerapp/fluxer:2026.1203.43445
+    container_name: orbit-fluxer
+    restart: unless-stopped
+    stop_grace_period: 130s
+    env_file: fluxer.env
+    environment:
+      FLUXER_INSTALL_METHOD: compose
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "7881:7881"
+      - "7882:7882/udp"
+    volumes:
+      - fluxer-data:/var/lib/fluxer
+  fluxer:
+    image: nginx:1.29-alpine
+    container_name: orbit-estilo
+    restart: unless-stopped
+    depends_on: [fluxer-app]
+    volumes:
+      - ./estilo/estilo.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./estilo/nebula.css:/srv/estilo/nebula.css:ro
+      - ./estilo/lgm-connect.js:/srv/estilo/lgm-connect.js:ro
+    logging: {options: {max-size: "10m", max-file: "3"}}
+  tunel:
+    image: cloudflare/cloudflared:2026.8.2
+    container_name: orbit-tunel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    env_file: tunel.env
+    depends_on: [fluxer]
+    logging: {options: {max-size: "10m", max-file: "3"}}
+volumes:
+  fluxer-data:
+    name: fluxer-data
